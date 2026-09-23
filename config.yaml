@@ -1,0 +1,118 @@
+# ============================================================
+#  CẤU HÌNH THIỆP MỜI TỐT NGHIỆP
+#  Sửa file này -> nội dung thiệp tự đổi (không cần sửa code)
+# ============================================================
+
+people:
+  url: https://docs.google.com/spreadsheets/d/1qaRxx2pAyjdk5Zq_PI2WFZmjU8GGdZI0nyqLWM2rDe4/export?format=csv&gid=1056802679
+
+person:
+  name: Bùi Khắc Chiến            # tên người mời (in nhỏ phía trên tiêu đề vé)
+  degree: Cử nhân Khoa học dữ liệu
+  school: Đại học Bách Khoa Hà Nội
+
+ticket:
+  title: Giấy triệu tập            # chữ lớn trên vé
+  subtitle: Lễ tốt nghiệp
+  serial: "2026-0927"          # mã in dưới barcode
+  # nhãn nhỏ trên 3 ô thông tin giữa vé
+  label_date: Ngày
+  label_time: Giờ
+  label_venue: Địa điểm
+  show_decor: true             # cuộn phim + mèo đen (đặt false nếu muốn vé trơn)
+
+event:
+  title: Lễ tốt nghiệp
+  date: 2026-09-27T10:00:00+07:00   # dùng cho đếm ngược + lịch
+  date_text: 27 THÁNG 9, 2026
+  date_text_en: 27 SEPTEMBER 2026
+  weekday: Chủ nhật
+  time_text: "10:00 AM"
+  time_range: 10:00 – 11:00
+  venue: HỘI TRƯỜNG C1
+  venue_full: Hội trường C1, Đại học Bách Khoa Hà Nội
+  address: Số 1 Đại Cồ Việt, Bạch Mai, Hà Nội
+  map_url: https://maps.google.com/?q=1+Dai+Co+Viet,+Bach+Khoa,+Hai+Ba+Trung,+Ha+Noi   # nút "Chỉ đường"
+  map_query: Dai hoc Bach khoa Ha Noi, 1 Dai Co Viet   # dự phòng nếu bỏ trống campus_map_url
+  campus_map_url: https://hustmap.com/                 # bản đồ nhúng trong phần Chỉ đường
+  meet_point_note: Điểm hẹn gặp mặt              # chú thích tấm ảnh ghim ở góc phải bản đồ (bỏ trống là ẩn ảnh)
+  meet_point_photo: image/meetup.jpg
+  # xếp theo thứ tự chữ + số cho dễ dò trên bản đồ
+  parking_bike:
+    - B1
+    - C1
+    - C5
+    - C7
+    - D3-5
+    - D4-6-8
+    - D7-9
+  parking_note: Mọi người nhớ chuẩn bị 5.000 tiền mặt để gửi xe nha.
+  parking_bike_label: Chỗ để xe máy
+
+contact:
+  phone: "0865284817 (Khắc Chiến)"
+  phone_secondary: "0969020068 (Minh Quân)"
+  email: buikhacchien.work@gmail.com
+
+envelope:
+  enabled: true                 # đặt false để bỏ màn vỏ vé mở đầu
+  delivery: true                # Kiki bay vào giao vé; false để chỉ hiện vỏ vé
+  sleeve_note: One Love, One Future         # chữ dọc trên dải đỏ của vỏ vé
+  seal: BKC                     # chữ trên dấu sáp (để trống -> tự lấy chữ cái đầu của tên)
+  hint: Cuộn xuống để rút vé ra
+  hint_open: Cuộn tiếp để xem thiệp mời
+
+invite:
+  # {role} -> cột role trong people.csv, {name} -> cột name
+  greeting: Trân trọng kính mời
+  line: "{role} {name}"
+  note: Sự có mặt của bạn là món quà ý nghĩa nhất với mình.
+  closing: À bientôt, âmes chères !
+
+# ---------- CÁC PHẦN CUỘN XUỐNG ----------
+
+schedule:
+  label: Chương trình
+  title: Buổi lễ diễn ra thế nào
+  note: Mình thuộc Trường CNTT&TT nên khách có mặt khoảng 10:00 – 11:00 là vừa đẹp, không phải chờ lâu.
+  # dòng này in đậm màu đỏ, ngay dưới note. Bỏ trống là ẩn đi.
+  note_warm: Nếu muốn gửi thêm chút yêu thương thì mình rất trân trọng, chỉ xin phép hạn chế hoa tươi vì mình hơi khó mang về và cũng tiếc khi hoa sớm tàn nhen.
+  items:
+    - time: 7h45 – 8h00
+      text: Văn nghệ chào mừng
+    - time: 8h00 – 11h30
+      text: Chương trình Lễ tốt nghiệp bắt đầu, trao bằng lần lượt theo Trường/Khoa — Trường CNTT&TT, Trường Vật liệu, Khoa Vật lý kỹ thuật
+    - time: 10h00 – 11h00
+      text: Khoảng thời gian đẹp nhất để mọi người có mặt
+
+guestbook:
+  enabled: true
+  label: Lưu bút
+  title: Đôi lời tâm tình
+  intro: Một lời chúc, một kỷ niệm, hay chỉ một câu chào gửi đến tui.
+  endpoint: "https://script.google.com/macros/s/AKfycbw3ZLkVkg_gNfpHvtKY_xMs-El4UhPM3e3Ddky69oZvpKw3pUwdA6NJ8fSsDikhO8vV/exec"
+  name_label: Tên của bạn
+  name_placeholder: Để trống nếu muốn ẩn danh
+  message_label: Lời lưu bút
+  message_placeholder: Viết đôi dòng cho tui nha...
+  button: Gửi lưu bút
+  thanks: Cảm ơn bạn, mình đã nhận được rồi!
+  local_note: Chưa nối Google Sheet — lời này chỉ lưu tạm trên máy bạn.
+
+thanks:
+  title: Cảm ơn mọi người
+  text: Cảm ơn bố mẹ, người yêu, thầy cô và bạn bè đã đi cùng suốt chặng đường này. Ngày mai có ra sao thì hôm nay vẫn là một ngày rất đáng nhớ — và mình muốn có những người mình yêu quý ở đó để mình được nói một lời cảm ơn thật chân thành tới mọi người.
+
+music:
+  file: audio/nu-cuoi-18-20.mp3   # bỏ trống là không có nhạc
+  title: Nụ Cười 18 20 — Doãn Hiếu # chỉ để ghi chú, không hiện trên trang
+  volume: 0.45                    # 0 tới 1
+  start: 10                         # bỏ qua bao nhiêu giây đầu, kể cả lúc lặp lại
+
+sections:
+  countdown: true
+  calendar: true
+  directions: true
+  schedule: true
+  guestbook: true
+  thanks: true
