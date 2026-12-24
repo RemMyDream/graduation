@@ -126,8 +126,8 @@ thanks:
   text: Cảm ơn em vì đã là món quà đẹp nhất anh nhận được trong năm nay. Chúc em một mùa Giáng Sinh thật ấm, thật nhiều tiếng cười, và năm mới luôn có anh ở bên.
 
 music:
-  file: audio/nu-cuoi-18-20.mp3   # đổi sang file nhạc Giáng Sinh nếu muốn, bỏ trống là tắt nhạc
-  title: Nụ Cười 18 20 — Doãn Hiếu
+  file: audio/feliz-navidad.mp3    # đổi sang file nhạc Giáng Sinh nếu muốn, bỏ trống là tắt nhạc
+  title: Feliz Navidad
   volume: 0.45
   start: 10
 

@@ -46,7 +46,7 @@ Chữ của đoạn giao thư lấy từ `envelope.flying / dropped / landed / a
 
 ## Nhạc
 
-Đang dùng lại `audio/nu-cuoi-18-20.mp3`. Muốn nhạc Giáng Sinh thì bỏ file mp3 vào `audio/` rồi sửa `music.file`.
+Đang dùng `audio/feliz-navidad.mp3`. Muốn nhạc Giáng Sinh thì bỏ file mp3 vào `audio/` rồi sửa `music.file`.
 Nhớ dùng bài mình có quyền dùng.
 
 ## File
