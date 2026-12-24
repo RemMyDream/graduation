@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 260" fill="none" stroke="#2b2723" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+  <!-- cay thong ve tay, cung net muc voi ve -->
+  <path d="M110 36 L56 104 H80 L40 156 H70 L26 214 H194 L150 156 H180 L140 104 H164 Z" fill="#3f7a57"/>
+  <path d="M70 150 Q110 170 150 150 M58 206 Q110 228 166 204 M84 100 Q110 114 136 100" stroke="#e8b866" stroke-width="3.5"/>
+  <rect x="96" y="214" width="28" height="30" fill="#8a5a36"/>
+  <path d="M110 6 L118 26 L140 27 L123 40 L129 61 L110 49 L91 61 L97 40 L80 27 L102 26 Z" fill="#e8b866"/>
+  <circle cx="92" cy="128" r="7" fill="#a8232a"/>
+  <circle cx="134" cy="176" r="7" fill="#a8232a"/>
+  <circle cx="80" cy="186" r="6" fill="#f6eeda"/>
+  <circle cx="122" cy="78" r="6" fill="#f6eeda"/>
+  <circle cx="148" cy="122" r="5.5" fill="#e8b866"/>
+  <!-- hop qua duoi goc -->
+  <rect x="140" y="222" width="44" height="32" fill="#a8232a"/>
+  <path d="M162 222 V254 M140 236 H184" stroke="#e8b866" stroke-width="4"/>
+  <path d="M162 222 Q150 206 146 216 Q150 224 162 222 Q174 206 178 216 Q174 224 162 222" fill="#e8b866"/>
+  <rect x="34" y="230" width="34" height="24" fill="#f6eeda"/>
+  <path d="M51 230 V254" stroke="#3f7a57" stroke-width="4"/>
+</svg>

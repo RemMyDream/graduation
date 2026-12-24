@@ -1,0 +1,183 @@
+/* =========================================================
+   BAN NOEL — chong len style.css cua thiep tot nghiep.
+   Giu nguyen giay kem + muc + do son, them: troi dem tuyet o doan mo dau,
+   tuyet roi ca trang, day den tren ve, la thu, cay thong, the cao.
+   ========================================================= */
+:root{
+  --pine:#2f6646;
+  --pine-deep:#214a33;
+  --night:#14223b;
+  --night-2:#24395c;
+  --snow:#fbf8f1;
+  --gold-hi:#e8b866;
+}
+
+/* ---------- tuyet roi + phao hoa ---------- */
+.snowfall,.confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.snowfall{z-index:5}
+.confetti{z-index:60}
+
+/* ---------- doan mo dau: troi dem, trang, sao, mai nha phu tuyet ---------- */
+.intro__stage::before{
+  content:"";position:absolute;z-index:-1;top:0;bottom:0;
+  left:calc((100vw - 100%) / -2);right:calc((100vw - 100%) / -2);
+  background:
+    radial-gradient(circle at 82% 16%,#fff9e6 0 34px,rgba(255,244,210,.35) 36px,rgba(255,244,210,0) 120px),
+    radial-gradient(1.6px 1.6px at 12% 18%,#fff 98%,transparent),
+    radial-gradient(1.2px 1.2px at 26% 9%,#fff 98%,transparent),
+    radial-gradient(1.8px 1.8px at 38% 24%,#fff 98%,transparent),
+    radial-gradient(1.2px 1.2px at 55% 12%,#fff 98%,transparent),
+    radial-gradient(1.5px 1.5px at 66% 30%,#fff 98%,transparent),
+    radial-gradient(1.2px 1.2px at 92% 34%,#fff 98%,transparent),
+    radial-gradient(1.6px 1.6px at 7% 40%,#fff 98%,transparent),
+    radial-gradient(1.2px 1.2px at 47% 38%,#fff 98%,transparent),
+    linear-gradient(180deg,var(--night) 0%,var(--night-2) 62%,#3d5679 100%);
+}
+/* dai tuyet day cuoi khung troi -> noi lien voi nen giay ben duoi */
+.intro__stage::after{
+  content:"";position:absolute;z-index:-1;bottom:-1px;height:64px;
+  left:calc((100vw - 100%) / -2);right:calc((100vw - 100%) / -2);
+  background:
+    radial-gradient(60px 34px at 6% 100%,var(--snow) 98%,transparent),
+    radial-gradient(90px 44px at 20% 100%,var(--snow) 98%,transparent),
+    radial-gradient(70px 30px at 36% 100%,var(--snow) 98%,transparent),
+    radial-gradient(110px 46px at 54% 100%,var(--snow) 98%,transparent),
+    radial-gradient(80px 36px at 72% 100%,var(--snow) 98%,transparent),
+    radial-gradient(100px 42px at 90% 100%,var(--snow) 98%,transparent),
+    linear-gradient(transparent 70%,var(--snow) 70%);
+}
+.intro{margin-bottom:clamp(20px,4vw,40px)}
+.intro__hint{color:#d9e2ef}
+.intro__hint:hover{color:#fff}
+.delivery__eyebrow{color:var(--gold-hi)}
+.delivery__title{color:#f6eeda;text-shadow:0 2px 12px rgba(0,0,0,.35)}
+.delivery__control{background:rgba(20,34,59,.6);color:#e7edf6;border-color:rgba(231,237,246,.35)}
+.delivery__control:hover{color:#fff;border-color:var(--gold-hi)}
+.delivery__courier{filter:drop-shadow(0 12px 14px rgba(0,0,0,.35))}
+.delivery__wind{filter:invert(1) opacity(.55)}
+.delivery__control:focus-visible,.intro__hint:focus-visible{outline-color:var(--gold-hi)}
+
+/* troi dem: tat nang, doi may sang mau may dem, them nha tuyet phia xa */
+.scene--night .scene__glow{display:none}
+.scene--night .scene__cloud{background:#51698d;filter:blur(3px)}
+.scene--night .scene__streaks i{background:linear-gradient(90deg,rgba(220,232,250,0),rgba(220,232,250,.55),rgba(220,232,250,0))}
+.scene__moon,.scene__stars{display:none}
+.scene__town{
+  position:absolute;left:0;right:0;bottom:56px;height:90px;opacity:.55;
+  background:
+    linear-gradient(#1b2b47,#1b2b47) 4% 100%/7% 44px no-repeat,
+    linear-gradient(#1b2b47,#1b2b47) 14% 100%/5% 70px no-repeat,
+    linear-gradient(#1b2b47,#1b2b47) 24% 100%/9% 52px no-repeat,
+    linear-gradient(#1b2b47,#1b2b47) 70% 100%/8% 62px no-repeat,
+    linear-gradient(#1b2b47,#1b2b47) 82% 100%/6% 84px no-repeat,
+    linear-gradient(#1b2b47,#1b2b47) 92% 100%/9% 48px no-repeat;
+}
+.spark{background:radial-gradient(circle,#fff 0 26%,rgba(200,224,255,.85) 50%,rgba(200,224,255,0) 74%)}
+
+/* ---------- logo + tem: nhanh tam gui thay cho chu HUST ---------- */
+.env__logo--holly{width:clamp(44px,13cqi,84px)}
+.env__stamp img{filter:none;opacity:.95;width:62%}
+.noel-badge{width:clamp(78px,12vw,120px);margin-bottom:10px}
+.ticket__decor img.decor__reel{height:clamp(70px,15cqi,140px)}
+
+/* ---------- day den nhap nhay vat ngang dau ve ---------- */
+.ticket__garland{
+  position:absolute;left:10px;right:10px;top:9px;height:22px;pointer-events:none;z-index:2;
+  /* 3 mau bong xen ke: moi lop lap lai sau 138px, lech nhau 46px */
+  background:
+    radial-gradient(5px 7px at 23px 62%,#c4323a 96%,transparent) 0 0/138px 100% repeat-x,
+    radial-gradient(5px 7px at 23px 62%,#e8b866 96%,transparent) 46px 0/138px 100% repeat-x,
+    radial-gradient(5px 7px at 23px 62%,#4f9a6c 96%,transparent) 92px 0/138px 100% repeat-x,
+    radial-gradient(60% 40% at 50% 0,transparent 92%,rgba(43,39,35,.7) 94%,transparent 100%) 0 0/46px 100% repeat-x;
+  animation:garland 1.8s ease-in-out infinite;
+}
+@keyframes garland{
+  0%,100%{filter:brightness(1)}
+  50%{filter:brightness(1.35) saturate(1.3)}
+}
+.ticket__head{padding-top:calc(clamp(20px,3vw,30px) + 14px)}
+
+/* ---------- dem nguoc: dong chuc khi da toi 0h ---------- */
+.countdown__done{margin:14px 0 0;text-align:center;font-family:var(--display);font-size:clamp(22px,3.4vw,30px);color:var(--red)}
+
+/* ---------- la thu ---------- */
+.letter{
+  position:relative;max-width:680px;margin:6px auto 0;
+  padding:clamp(28px,5vw,48px) clamp(20px,5vw,52px) clamp(24px,4vw,36px);
+  background:
+    repeating-linear-gradient(180deg,transparent 0 33px,rgba(168,35,42,.14) 33px 34px) 0 76px/100% calc(100% - 110px) no-repeat,
+    linear-gradient(180deg,#fdf8ea,#f4e9cf);
+  border:1px solid rgba(28,26,23,.2);border-radius:3px;
+  box-shadow:0 18px 40px -24px rgba(40,30,15,.7);
+  rotate:-.6deg;
+}
+.letter__tape{
+  position:absolute;top:-12px;left:50%;width:128px;height:26px;translate:-50% 0;rotate:3deg;
+  background:repeating-linear-gradient(90deg,rgba(168,35,42,.78) 0 12px,rgba(251,248,241,.9) 12px 24px);
+  box-shadow:0 2px 4px rgba(40,30,15,.2);
+}
+.letter__title{margin:0 0 10px;font-family:var(--display);font-weight:700;font-size:clamp(30px,4.6vw,42px);color:var(--red-deep);text-wrap:balance}
+.letter__body p{margin:0 0 12px;font-family:var(--display);font-size:clamp(21px,2.8vw,25px);line-height:34px;color:var(--ink)}
+.letter__body p.is-typing::after{content:"";display:inline-block;width:2px;height:1em;margin-left:2px;background:var(--red);vertical-align:-2px;animation:caret 1s steps(1) infinite}
+@keyframes caret{50%{opacity:0}}
+.letter__sign{margin:6px 0 0;text-align:right;font-family:var(--display);font-size:clamp(26px,3.4vw,32px);color:var(--red)}
+
+/* ---------- tro choi ---------- */
+.game{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,4vw,40px);align-items:center;
+  margin-top:clamp(20px,3vw,30px);padding:clamp(18px,3vw,28px);
+  border:1px solid rgba(28,26,23,.25);border-radius:3px;background:rgba(255,250,238,.55);
+}
+.game__side{display:flex;flex-direction:column;gap:10px;align-items:flex-start;min-width:0}
+.game__title{margin:0;font-family:var(--display);font-weight:700;font-size:clamp(24px,3.4vw,32px);line-height:1.2;text-wrap:balance}
+.game__count{margin:0;font-size:13px;color:var(--ink-soft)}
+.game__count b{font-variant-numeric:tabular-nums;color:var(--red);font-size:16px}
+.game__reward{margin:0;font-family:var(--display);font-size:clamp(21px,2.8vw,25px);color:var(--pine)}
+.meter{width:100%;height:8px;border:1px solid rgba(28,26,23,.35);border-radius:999px;overflow:hidden;background:rgba(255,255,255,.5)}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--gold-hi));transition:width .3s ease}
+
+/* cay thong */
+.xtree{display:block;width:100%;max-width:320px;justify-self:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.xtree__leaf{cursor:crosshair;stroke:var(--line);stroke-width:2.5;stroke-linejoin:round}
+.xtree rect{stroke:var(--line);stroke-width:2.5}
+.xtree__star{fill:#8d8574;stroke:var(--line);stroke-width:2.5;stroke-linejoin:round;transition:fill .6s ease,filter .6s ease}
+.xtree.is-lit .xtree__star{fill:var(--gold-hi);filter:drop-shadow(0 0 10px #f3c86b)}
+.xtree__orn{transform-box:fill-box;transform-origin:50% 0;animation:orn-drop .55s cubic-bezier(.3,1.6,.5,1)}
+@keyframes orn-drop{from{transform:translateY(-26px) scale(.3);opacity:0}}
+.xtree__bulb{opacity:0}
+.xtree.is-lit .xtree__bulb{animation:twinkle 1.4s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.25}50%{opacity:1}}
+
+/* the cao */
+.game--scratch{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+.scratch{position:relative;width:100%;aspect-ratio:2/1;max-width:100%;border-radius:4px;overflow:hidden;
+  border:1.5px solid var(--line);background:linear-gradient(180deg,#fdf8ea,#f1e4c4)}
+.scratch__prize{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:14px;text-align:center}
+.scratch__prize span{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-soft)}
+.scratch__prize b{font-family:var(--display);font-size:clamp(24px,4.4vw,36px);line-height:1.15;color:var(--red-deep);text-wrap:balance}
+.scratch__prize small{font-size:11px;color:var(--ink-soft)}
+.scratch__cover{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+
+/* cau hoi cuoi: nut "Khong" biet chay */
+.game--ask{grid-template-columns:1fr;text-align:center;justify-items:center}
+.game__question{margin:0;font-family:var(--display);font-weight:700;font-size:clamp(26px,4vw,38px);line-height:1.2;text-wrap:balance}
+.ask__arena{position:relative;width:100%;height:190px}
+.ask__yes,.ask__no{position:absolute;top:50%;translate:-50% -50%;white-space:nowrap}
+.ask__yes{left:32%;scale:var(--s,1);transition:scale .25s ease;z-index:2}
+.ask__no{left:68%;transition:left .22s ease,top .22s ease}
+.ask__ending{margin:0;font-family:var(--display);font-size:clamp(26px,4vw,36px);color:var(--red)}
+
+/* lich trinh: Jiji ngoi goc thay meo doi mu tot nghiep */
+.sched__cat{width:clamp(64px,10%,104px)}
+
+@media (max-width:640px){
+  .game,.game--scratch{grid-template-columns:1fr}
+  .xtree{max-width:260px}
+  .intro__stage::after{height:46px}
+}
+@media (prefers-reduced-motion:reduce){
+  .ticket__garland,.xtree__orn,.xtree.is-lit .xtree__bulb{animation:none}
+  .xtree.is-lit .xtree__bulb{opacity:1}
+  .ask__no,.ask__yes{transition:none}
+}
+@media print{.snowfall,.confetti,.sec--games{display:none !important}}

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 110" stroke="#2b2723" stroke-width="2.5" stroke-linejoin="round">
+  <!-- nhanh tam gui (holly): hai la rang cua + ba qua do -->
+  <path d="M80 62 C62 40 40 40 14 46 L22 52 L12 60 L26 62 L20 72 L34 70 L32 82 L46 76 L50 86 C60 76 72 70 80 62 Z" fill="#3f7a57"/>
+  <path d="M80 62 C98 40 120 40 146 46 L138 52 L148 60 L134 62 L140 72 L126 70 L128 82 L114 76 L110 86 C100 76 88 70 80 62 Z" fill="#2f6646"/>
+  <path d="M80 62 C60 58 40 56 22 54 M80 62 C100 58 120 56 138 54" fill="none" stroke-width="1.8" opacity=".55"/>
+  <circle cx="70" cy="50" r="11" fill="#a8232a"/>
+  <circle cx="90" cy="50" r="11" fill="#a8232a"/>
+  <circle cx="80" cy="34" r="11" fill="#c4323a"/>
+  <circle cx="76" cy="30" r="3" fill="#f6eeda" stroke="none"/>
+  <circle cx="66" cy="46" r="2.6" fill="#f6eeda" stroke="none"/>
+</svg>
