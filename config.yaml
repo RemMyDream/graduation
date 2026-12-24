@@ -1,118 +1,143 @@
 # ============================================================
-#  CẤU HÌNH THIỆP MỜI TỐT NGHIỆP
+#  THIỆP GIÁNG SINH GỬI HẰNG  (bản Noel của thiệp tốt nghiệp)
 #  Sửa file này -> nội dung thiệp tự đổi (không cần sửa code)
+#  Mỗi giá trị nằm trên MỘT dòng (parser không đọc chuỗi nhiều dòng).
 # ============================================================
 
-people:
-  url: https://docs.google.com/spreadsheets/d/1qaRxx2pAyjdk5Zq_PI2WFZmjU8GGdZI0nyqLWM2rDe4/export?format=csv&gid=1056802679
+# Thiệp này chỉ có một người nhận nên không cần Google Sheet.
+# Mở thẳng trang là ra thiệp của Hằng. ?name=...&role=... vẫn dùng được.
+recipient:
+  name: Hằng
+  role: em yêu
 
 person:
-  name: Bùi Khắc Chiến            # tên người mời (in nhỏ phía trên tiêu đề vé)
-  degree: Cử nhân Khoa học dữ liệu
-  school: Đại học Bách Khoa Hà Nội
+  name: Bùi Khắc Chiến            # in trên vé + ký tên cuối thư
+  degree: Người yêu của Hằng       # dòng nhỏ dưới tên trên vé
+  school: Đêm Giáng Sinh 2026
 
 ticket:
-  title: Giấy triệu tập            # chữ lớn trên vé
-  subtitle: Lễ tốt nghiệp
-  serial: "2026-0927"          # mã in dưới barcode
-  # nhãn nhỏ trên 3 ô thông tin giữa vé
+  title: Vé Giáng Sinh
+  subtitle: Đêm Noel
+  serial: "2412-HANG"
   label_date: Ngày
   label_time: Giờ
   label_venue: Địa điểm
-  show_decor: true             # cuộn phim + mèo đen (đặt false nếu muốn vé trơn)
+  show_decor: true
 
 event:
-  title: Lễ tốt nghiệp
-  date: 2026-09-27T10:00:00+07:00   # dùng cho đếm ngược + lịch
-  date_text: 27 THÁNG 9, 2026
-  date_text_en: 27 SEPTEMBER 2026
-  weekday: Chủ nhật
-  time_text: "10:00 AM"
-  time_range: 10:00 – 11:00
-  venue: HỘI TRƯỜNG C1
-  venue_full: Hội trường C1, Đại học Bách Khoa Hà Nội
-  address: Số 1 Đại Cồ Việt, Bạch Mai, Hà Nội
-  map_url: https://maps.google.com/?q=1+Dai+Co+Viet,+Bach+Khoa,+Hai+Ba+Trung,+Ha+Noi   # nút "Chỉ đường"
-  map_query: Dai hoc Bach khoa Ha Noi, 1 Dai Co Viet   # dự phòng nếu bỏ trống campus_map_url
-  campus_map_url: https://hustmap.com/                 # bản đồ nhúng trong phần Chỉ đường
-  meet_point_note: Điểm hẹn gặp mặt              # chú thích tấm ảnh ghim ở góc phải bản đồ (bỏ trống là ẩn ảnh)
-  meet_point_photo: image/meetup.jpg
-  # xếp theo thứ tự chữ + số cho dễ dò trên bản đồ
-  parking_bike:
-    - B1
-    - C1
-    - C5
-    - C7
-    - D3-5
-    - D4-6-8
-    - D7-9
-  parking_note: Mọi người nhớ chuẩn bị 5.000 tiền mặt để gửi xe nha.
-  parking_bike_label: Chỗ để xe máy
+  title: Đêm Giáng Sinh
+  date: 2026-12-24T19:00:00+07:00      # giờ hẹn (dùng cho nút thêm vào lịch)
+  countdown_to: 2026-12-25T00:00:00+07:00   # đếm ngược tới đúng 0h Giáng Sinh
+  countdown_label: Còn lại tới Giáng Sinh
+  countdown_done: Giáng Sinh tới rồi. Anh đang ôm em đó!
+  date_text: 24 THÁNG 12, 2026
+  weekday: Thứ Năm
+  time_text: "19:00"
+  time_range: 19:00 – 23:59
+  venue: BÊN CẠNH ANH
+  venue_full: Bên cạnh anh
+  address: Bất cứ nơi nào có em
+  map_url:                          # bỏ trống = ẩn nút Chỉ đường
 
 contact:
   phone: "0865284817 (Khắc Chiến)"
-  phone_secondary: "0969020068 (Minh Quân)"
-  email: buikhacchien.work@gmail.com
+  email:
 
 envelope:
-  enabled: true                 # đặt false để bỏ màn vỏ vé mở đầu
-  delivery: true                # Kiki bay vào giao vé; false để chỉ hiện vỏ vé
-  sleeve_note: One Love, One Future         # chữ dọc trên dải đỏ của vỏ vé
-  seal: BKC                     # chữ trên dấu sáp (để trống -> tự lấy chữ cái đầu của tên)
-  hint: Cuộn xuống để rút vé ra
-  hint_open: Cuộn tiếp để xem thiệp mời
+  enabled: true
+  delivery: true                    # ông già Noel cưỡi xe tuần lộc bay qua trời tuyết để giao thiệp
+  eyebrow: CHIEN'S CHRISTMAS DELIVERY
+  flying: Một tấm thiệp đang bay qua trời tuyết đến em…
+  dropped: Ông già Noel thả thiệp xuống rồi!
+  landed: Thiệp đã đậu xuống trước mặt em
+  after: Có một bí mật nho nhỏ dành riêng cho em
+  replay: Xem lại ông già Noel giao thư
+  sleeve_note: Joyeux Noël, mon amour
+  stamp: Joyeux Noël
+  seal: H♥C
+  hint: Cuộn xuống để mở thiệp
+  hint_open: Cuộn tiếp nha em
 
 invite:
-  # {role} -> cột role trong people.csv, {name} -> cột name
-  greeting: Trân trọng kính mời
+  greeting: Thiệp Giáng Sinh gửi
   line: "{role} {name}"
-  note: Sự có mặt của bạn là món quà ý nghĩa nhất với mình.
-  closing: À bientôt, âmes chères !
+  note: Giáng Sinh này, món quà anh muốn nhất vẫn là được ở cạnh em.
+  closing: Joyeux Noël, mon amour !
 
-# ---------- CÁC PHẦN CUỘN XUỐNG ----------
+# ---------- LÁ THƯ (mỗi gạch đầu dòng là một đoạn) ----------
+letter:
+  label: Lá thư
+  title: Gửi Hằng của anh
+  paragraphs:
+    - Ngày Giáng Sinh năm nay của em có vẻ bị buồn bởi những lời mắng của ba má, hay sự vô duyên của đồng nghiệp công ty dám chê ngoại hình em. Nhưng hong sao cả.
+    - Em luôn là món quà đáng yêu nhất, tuyệt vời nhất mà ông già Noel tặng tui.
+    - Chúc em một mùa Noel thật ấm, thật nhiều tiếng cười, và mãi xinh đẹp theo cách của riêng em.
 
+# ---------- LỊCH TRÌNH ĐÊM NOEL (dùng lại khung "Chương trình") ----------
 schedule:
-  label: Chương trình
-  title: Buổi lễ diễn ra thế nào
-  note: Mình thuộc Trường CNTT&TT nên khách có mặt khoảng 10:00 – 11:00 là vừa đẹp, không phải chờ lâu.
-  # dòng này in đậm màu đỏ, ngay dưới note. Bỏ trống là ẩn đi.
-  note_warm: Nếu muốn gửi thêm chút yêu thương thì mình rất trân trọng, chỉ xin phép hạn chế hoa tươi vì mình hơi khó mang về và cũng tiếc khi hoa sớm tàn nhen.
+  label: Lịch trình
+  title: Đêm nay mình đi đâu
+  note: Lịch có thể đổi theo tâm trạng của em, anh chỉ việc đi theo.
+  note_warm: Nhớ mặc thật ấm, quàng khăn và đi đôi giày êm nhất nha em.
   items:
-    - time: 7h45 – 8h00
-      text: Văn nghệ chào mừng
-    - time: 8h00 – 11h30
-      text: Chương trình Lễ tốt nghiệp bắt đầu, trao bằng lần lượt theo Trường/Khoa — Trường CNTT&TT, Trường Vật liệu, Khoa Vật lý kỹ thuật
-    - time: 10h00 – 11h00
-      text: Khoảng thời gian đẹp nhất để mọi người có mặt
+    - time: 19:00
+      text: Anh qua đón em, có quà nhỏ trong cặp như Kiki
+    - time: 19:30
+      text: Ăn tối món em thích nhất, em gọi món, anh trả tiền
+    - time: 21:00
+      text: Đi dạo phố, chụp ảnh với cây thông và đèn trang trí
+    - time: 23:59
+      text: Đếm ngược tới 0h, ôm em thật chặt và chúc em Giáng Sinh vui vẻ
+
+# ---------- TRÒ CHƠI ----------
+games:
+  label: Quà trong thiệp
+  title: Mở quà đi em
+  tree_title: Treo đủ 12 quả châu để thắp sáng ngôi sao
+  tree_goal: 12
+  tree_reward: Cây thông của tụi mình sáng rồi. Năm nào mình cũng trang trí cùng nhau nha.
+  scratch_title: Thẻ cào may mắn
+  scratch_hint: Cào lớp vàng để xem em trúng gì
+  prize: Một chuyến đi chơi xa cùng anh
+  prize_note: "Hạn dùng: trọn đời · Không áp dụng đổi thành tiền"
+  question: Năm sau em vẫn đón Giáng Sinh với anh nhé?
+  yes: Có chứ!
+  no: Không
+  ending: Anh biết mà! Giáng Sinh vui vẻ, anh yêu em nhiều lắm.
 
 guestbook:
   enabled: true
-  label: Lưu bút
-  title: Đôi lời tâm tình
-  intro: Một lời chúc, một kỷ niệm, hay chỉ một câu chào gửi đến tui.
+  label: Điều ước
+  title: Em ước gì đêm Noel?
+  intro: Viết cho anh một điều ước, anh sẽ cố gắng biến nó thành thật.
+  # Cùng Google Sheet với lưu bút tốt nghiệp: điều ước của Hằng rơi vào tab luubut
   endpoint: "https://script.google.com/macros/s/AKfycbw3ZLkVkg_gNfpHvtKY_xMs-El4UhPM3e3Ddky69oZvpKw3pUwdA6NJ8fSsDikhO8vV/exec"
-  name_label: Tên của bạn
-  name_placeholder: Để trống nếu muốn ẩn danh
-  message_label: Lời lưu bút
-  message_placeholder: Viết đôi dòng cho tui nha...
-  button: Gửi lưu bút
-  thanks: Cảm ơn bạn, mình đã nhận được rồi!
-  local_note: Chưa nối Google Sheet — lời này chỉ lưu tạm trên máy bạn.
+  name_label: Ký tên
+  name_default: Hằng (Noel)
+  name_placeholder: Hằng
+  message_label: Điều ước
+  message_placeholder: Em ước…
+  button: Gửi ông già Noel
+  thanks: Ông già Noel nhận được rồi. Chờ anh nha!
+  local_note: Chưa nối Google Sheet — điều ước này chỉ lưu tạm trên máy em.
 
 thanks:
-  title: Cảm ơn mọi người
-  text: Cảm ơn bố mẹ, người yêu, thầy cô và bạn bè đã đi cùng suốt chặng đường này. Ngày mai có ra sao thì hôm nay vẫn là một ngày rất đáng nhớ — và mình muốn có những người mình yêu quý ở đó để mình được nói một lời cảm ơn thật chân thành tới mọi người.
+  title: Giáng Sinh vui vẻ, em nhé
+  text: Cảm ơn em vì đã là món quà đẹp nhất anh nhận được trong năm nay. Chúc em một mùa Giáng Sinh thật ấm, thật nhiều tiếng cười, và năm mới luôn có anh ở bên.
 
 music:
-  file: audio/nu-cuoi-18-20.mp3   # bỏ trống là không có nhạc
-  title: Nụ Cười 18 20 — Doãn Hiếu # chỉ để ghi chú, không hiện trên trang
-  volume: 0.45                    # 0 tới 1
-  start: 10                         # bỏ qua bao nhiêu giây đầu, kể cả lúc lặp lại
+  file: audio/nu-cuoi-18-20.mp3   # đổi sang file nhạc Giáng Sinh nếu muốn, bỏ trống là tắt nhạc
+  title: Nụ Cười 18 20 — Doãn Hiếu
+  volume: 0.45
+  start: 10
 
 sections:
-  countdown: true
-  calendar: true
-  directions: true
-  schedule: true
-  guestbook: true
+  countdown: false                  # đếm ngược tới Giáng Sinh
+  details: false                    # khung Thời gian / Địa điểm
+  calendar: false                   # nút Thêm vào lịch
+  directions: false
+  schedule: false                   # lịch trình đêm Noel
+  letter: true
+  games: false                      # cây thông, thẻ cào, câu hỏi cuối
+  guestbook: false                  # ô điều ước
   thanks: true

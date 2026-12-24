@@ -2,26 +2,31 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Thiệp mời tốt nghiệp</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Thiệp Giáng Sinh gửi Hằng</title>
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="image/favicon.png" type="image/png" sizes="96x96">
 <link rel="apple-touch-icon" href="image/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Dancing+Script:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=30">
+<link rel="stylesheet" href="assets/style.css?v=noel2">
+<link rel="stylesheet" href="assets/noel.css?v=noel2">
 </head>
 <body>
+
+<!-- tuyet roi tren ca trang -->
+<canvas class="snowfall" aria-hidden="true"></canvas>
+<canvas class="confetti" aria-hidden="true"></canvas>
 
 <main id="app" class="app">
   <p class="loading">Đang tải thiệp…</p>
 </main>
 
-<!-- ============ TEMPLATE: THIỆP MỜI ============ -->
+<!-- ============ TEMPLATE: THIỆP GIÁNG SINH ============ -->
 <template id="tpl-invite">
   <section class="invite">
-    <!-- ---- NHAC NEN: nut loa o goc duoi trai, mac dinh la bat ---- -->
+    <!-- ---- NHAC NEN: nut loa o goc duoi trai ---- -->
     <div class="music" data-f="music" hidden>
       <audio data-f="music-audio" preload="none"></audio>
       <button class="music__btn" type="button" data-f="music-btn" aria-pressed="false">
@@ -34,36 +39,30 @@
       </button>
     </div>
 
-    <!-- ---- MEO BAM LE TRANG: truot xuong theo dung cu cuon cua nguoi doc ---- -->
+    <!-- ---- MEO BAM LE TRANG (doi mu Noel) ---- -->
     <div class="catrail" aria-hidden="true">
       <span class="catrail__claw"></span>
       <img class="catrail__cat" src="image/scroll_cat.png" alt=""
            width="440" height="711" decoding="async">
     </div>
-    <!-- ---- INTRO: PHONG BÌ MỞ RA KHI CUỘN ---- -->
+
+    <!-- ---- INTRO: ONG GIA NOEL GIAO THIEP QUA TROI TUYET ---- -->
     <section class="intro" data-f="intro">
       <div class="intro__stage">
-        <!-- bầu trời: mây trôi, nắng, chim bay — chỉ hiện lúc Kiki giao thư -->
-        <div class="scene" aria-hidden="true" hidden>
+        <div class="scene scene--night" aria-hidden="true" hidden>
           <span class="scene__glow"></span>
+          <span class="scene__moon"></span>
+          <span class="scene__stars"></span>
           <span class="scene__cloud scene__cloud--1"></span>
           <span class="scene__cloud scene__cloud--2"></span>
           <span class="scene__cloud scene__cloud--3"></span>
           <span class="scene__cloud scene__cloud--4"></span>
-          <div class="scene__birds">
-            <img class="bird bird--1" src="image/bird-chibi.svg" alt="" width="46" height="34">
-            <img class="bird bird--2" src="image/bird-chibi.svg" alt="" width="46" height="34">
-            <img class="bird bird--3" src="image/bird-chibi.svg" alt="" width="46" height="34">
-            <img class="bird bird--4" src="image/bird-chibi.svg" alt="" width="46" height="34">
-            <img class="bird bird--5" src="image/bird-chibi.svg" alt="" width="46" height="34">
-            <img class="bird bird--6" src="image/bird-chibi.svg" alt="" width="46" height="34">
-            <img class="bird bird--7" src="image/bird-chibi.svg" alt="" width="46" height="34">
-          </div>
+          <span class="scene__town"></span>
           <span class="scene__streaks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
         </div>
         <div class="delivery__heading" hidden>
-          <p class="delivery__eyebrow">CHIEN'S DELIVERY SERVICE</p>
-          <p class="delivery__title" role="status" aria-live="polite">Một tấm vé đang trên đường đến bạn…</p>
+          <p class="delivery__eyebrow" data-f="delivery-eyebrow">CHIEN'S CHRISTMAS DELIVERY</p>
+          <p class="delivery__title" role="status" aria-live="polite">Một tấm thiệp đang trên đường đến em…</p>
         </div>
         <div class="delivery__sky" aria-hidden="true" hidden>
           <div class="delivery__trail"></div>
@@ -71,15 +70,14 @@
             <span class="delivery__wind"></span>
             <div class="courier__body">
               <span class="courier__dust"><i></i><i></i><i></i><i></i></span>
-              <img src="image/kiki.png" alt="" width="529" height="352" decoding="async">
+              <img src="image/santa-sleigh.svg" alt="" width="600" height="300" decoding="async">
             </div>
           </div>
         </div>
-        <!-- VO VE: Kiki tha xuong cai nay, mo nap ben phai -> rut tam thiep ra -->
+        <!-- VO THIEP: Kiki tha xuong, mo nap ben phai -> rut tam thiep ra -->
         <div class="env" data-f="env">
           <span class="env__land" aria-hidden="true"><i></i><i></i></span>
 
-          <!-- tam thiep nam trong vo -->
           <div class="env__card">
             <div class="env__card-main">
               <p class="env__kicker" data-f="env-kicker"></p>
@@ -94,27 +92,24 @@
             </div>
           </div>
 
-          <!-- vo bao ve -->
           <div class="env__sleeve">
             <span class="env__band" aria-hidden="true"><i data-f="env-admit"></i></span>
             <span class="env__rosette" aria-hidden="true"></span>
             <div class="env__plate">
               <div class="env__top">
-                <img class="env__logo" src="image/hust-wordmark.svg" alt="" aria-hidden="true">
+                <img class="env__logo env__logo--holly" src="image/holly.svg" alt="" aria-hidden="true">
                 <p class="env__eyebrow" data-f="env-eyebrow"></p>
               </div>
               <p class="env__brand" data-f="env-brand"></p>
               <p class="env__sub" data-f="env-sub"></p>
             </div>
-            <!-- tem thu + dau buu dien: chi de trang tri -->
             <span class="env__stamp" aria-hidden="true">
-              <img src="image/bird-chibi.svg" alt="" width="46" height="34">
-              <i>aux miens</i>
+              <img src="image/tree-deco.svg" alt="" width="46" height="54">
+              <i data-f="env-stamp">Joyeux Noël</i>
             </span>
             <span class="env__border" aria-hidden="true"></span>
           </div>
 
-          <!-- nap ben phai -->
           <div class="env__flap"><span class="env__flap-mark" aria-hidden="true"></span></div>
           <span class="env__shine" aria-hidden="true"></span>
           <span class="env__seal" data-f="env-seal"></span>
@@ -125,24 +120,22 @@
     </section>
 
     <header class="invite__head">
-      <img class="school-badge" src="image/logo_hust.png"
-           alt="Đại học Bách Khoa Hà Nội" width="120" height="181" loading="lazy">
+      <img class="school-badge noel-badge" src="image/holly.svg" alt="" width="160" height="110">
       <p class="invite__greet" data-f="greeting"></p>
       <h1 class="invite__name" data-f="guest"></h1>
     </header>
 
     <div class="ticket-wrap">
-      <!-- Jiji ngồi nép góc thiệp -->
       <img class="deco deco--jiji" src="image/jiji_2.png" alt="" aria-hidden="true">
-      <!-- Kiki bay lượn phía trên thiệp -->
       <div class="deco deco--kiki" aria-hidden="true">
         <span class="deco--kiki__wind"></span>
-        <img src="image/kiki_2_trim.png" alt="" width="443" height="485">
+        <img src="image/santa-sleigh.svg" alt="" width="600" height="300">
       </div>
 
       <article class="ticket">
         <div class="ticket__main">
           <div class="ticket__frame"></div>
+          <div class="ticket__garland" aria-hidden="true"></div>
 
           <div class="ticket__head">
             <div class="ticket__headings">
@@ -153,7 +146,7 @@
               <p class="ticket__degree" data-f="degree"></p>
             </div>
             <div class="ticket__decor" data-f="decor">
-              <img class="decor__reel" src="image/src_0_trim.png" alt="" aria-hidden="true">
+              <img class="decor__reel" src="image/tree-deco.svg" alt="" aria-hidden="true">
             </div>
           </div>
 
@@ -196,13 +189,14 @@
     </div>
 
     <section class="panel countdown reveal" data-f="countdown">
-      <p class="panel__label">Còn lại</p>
+      <p class="panel__label" data-f="cd-label">Còn lại</p>
       <div class="countdown__grid">
         <div><b data-cd="d">--</b><span>ngày</span></div>
         <div><b data-cd="h">--</b><span>giờ</span></div>
         <div><b data-cd="m">--</b><span>phút</span></div>
         <div><b data-cd="s">--</b><span>giây</span></div>
       </div>
+      <p class="countdown__done" data-f="cd-done" hidden></p>
     </section>
 
     <section class="panel details reveal">
@@ -223,37 +217,20 @@
       <a class="btn" data-f="a-cal" target="_blank" rel="noopener">Thêm vào lịch</a>
     </nav>
 
-    <!-- ---- CHỈ ĐƯỜNG ---- -->
-    <section class="sec reveal" data-f="sec-map">
-      <p class="sec__label">Chỉ đường</p>
-      <h3 class="sec__title" data-f="map-title"></h3>
-      <div class="map-wrap">
-        <div class="map-frame">
-        <iframe data-f="map-embed" title="Bản đồ địa điểm" loading="lazy"
-                referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-        </div>
-        <figure class="map-pin" data-f="map-pin" hidden>
-          <img src="image/meetup.jpg" alt="" width="420" height="493" loading="lazy">
-          <figcaption data-f="map-pin-note"></figcaption>
-        </figure>
-      </div>
-      <p class="map-credit" data-f="map-credit" hidden>
-        Bản đồ khuôn viên:
-        <a href="https://hustmap.com/" target="_blank" rel="noopener">HUSTMAP</a> ·
-        <a href="https://maplibre.org/" target="_blank" rel="noopener">MapLibre</a> · ©
-        <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>
-      </p>
-      <div class="parking" data-f="parking">
-        <p class="parking__label" data-f="parking-label"></p>
-        <ul class="parking__list" data-f="parking-list"></ul>
-        <p class="parking__note" data-f="parking-note"></p>
+    <!-- ---- LÁ THƯ ---- -->
+    <section class="sec sec--letter reveal" data-f="sec-letter">
+      <p class="sec__label" data-f="letter-label"></p>
+      <div class="letter">
+        <span class="letter__tape" aria-hidden="true"></span>
+        <h3 class="letter__title" data-f="letter-title"></h3>
+        <div class="letter__body" data-f="letter-body"></div>
+        <p class="letter__sign" data-f="letter-sign"></p>
       </div>
     </section>
 
-    <!-- ---- CHƯƠNG TRÌNH ---- -->
+    <!-- ---- CHƯƠNG TRÌNH -> LỊCH TRÌNH ĐÊM NOEL ---- -->
     <section class="sec sec--sched reveal" data-f="sec-schedule">
-      <img class="sched__cat" src="image/cat_grad.png" alt="" aria-hidden="true"
-           width="460" height="454" loading="lazy">
+      <img class="sched__cat" src="image/jiji_2.png" alt="" aria-hidden="true" loading="lazy">
       <p class="sec__label" data-f="sched-label"></p>
       <h3 class="sec__title" data-f="sched-title"></h3>
       <ol class="sched" data-f="sched"></ol>
@@ -261,7 +238,57 @@
       <p class="sec__note sched__note sched__note--warm" data-f="sched-warm" hidden></p>
     </section>
 
-    <!-- ---- LƯU BÚT ---- -->
+    <!-- ---- TRÒ CHƠI: CÂY THÔNG + THẺ CÀO + CÂU HỎI CUỐI ---- -->
+    <section class="sec sec--games reveal" data-f="sec-games">
+      <p class="sec__label" data-f="games-label"></p>
+      <h3 class="sec__title" data-f="games-title"></h3>
+
+      <div class="game game--tree">
+        <svg class="xtree" viewBox="0 0 300 370" role="img" aria-label="Cây thông, chạm vào lá để treo quả châu">
+          <polygon class="xtree__star" points="150,6 158,28 182,28 163,42 170,64 150,51 130,64 137,42 118,28 142,28"/>
+          <polygon class="xtree__leaf" points="150,46 62,156 238,156" fill="#3f7a57"/>
+          <polygon class="xtree__leaf" points="150,104 40,238 260,238" fill="#346c4c"/>
+          <polygon class="xtree__leaf" points="150,176 18,326 282,326" fill="#2b5e41"/>
+          <rect x="128" y="326" width="44" height="36" rx="3" fill="#8a5a36"/>
+          <g class="xtree__bulbs"></g>
+          <g class="xtree__orns"></g>
+        </svg>
+        <div class="game__side">
+          <p class="game__title" data-f="tree-title"></p>
+          <p class="sec__note">Chạm lên lá cây để treo quả châu. Treo đủ thì cây tự sáng đèn.</p>
+          <div class="meter" aria-hidden="true"><i data-f="tree-bar"></i></div>
+          <p class="game__count">Đã treo <b data-f="tree-count">0</b></p>
+          <p class="game__reward" data-f="tree-msg" hidden></p>
+          <button class="btn btn--ghost" type="button" data-f="tree-reset">Treo lại</button>
+        </div>
+      </div>
+
+      <div class="game game--scratch">
+        <div class="game__side">
+          <p class="game__title" data-f="scratch-title"></p>
+          <p class="sec__note" data-f="scratch-hint"></p>
+        </div>
+        <div class="scratch">
+          <div class="scratch__prize">
+            <span>Chúc mừng em đã trúng</span>
+            <b data-f="prize"></b>
+            <small data-f="prize-note"></small>
+          </div>
+          <canvas class="scratch__cover" aria-label="Lớp phủ thẻ cào, kéo để cào"></canvas>
+        </div>
+      </div>
+
+      <div class="game game--ask">
+        <p class="game__question" data-f="ask-q"></p>
+        <div class="ask__arena">
+          <button class="btn ask__yes" type="button" data-f="ask-yes"></button>
+          <button class="btn btn--ghost ask__no" type="button" data-f="ask-no"></button>
+        </div>
+        <p class="ask__ending" data-f="ask-end" hidden></p>
+      </div>
+    </section>
+
+    <!-- ---- LƯU BÚT -> ĐIỀU ƯỚC ---- -->
     <section class="sec sec--gb reveal" data-f="sec-gb">
       <p class="sec__label" data-f="gb-label"></p>
       <h3 class="sec__title" data-f="gb-title"></h3>
@@ -296,7 +323,7 @@
       </div>
     </section>
 
-    <!-- ---- LỜI CẢM ƠN ---- -->
+    <!-- ---- LỜI CHÚC CUỐI ---- -->
     <section class="sec sec--thanks reveal" data-f="sec-thanks">
       <h3 class="sec__title" data-f="thanks-title"></h3>
       <p class="thanks__text" data-f="thanks-text"></p>
@@ -310,11 +337,11 @@
   </section>
 </template>
 
-<!-- ============ TEMPLATE: DANH SÁCH KHÁCH ============ -->
+<!-- ============ TEMPLATE: DANH SÁCH (khi không có recipient) ============ -->
 <template id="tpl-list">
   <section class="list">
     <header class="list__head">
-      <p class="invite__greet">Danh sách thiệp mời</p>
+      <p class="invite__greet">Danh sách thiệp</p>
       <h1 class="list__title" data-f="title"></h1>
       <p class="list__hint">Mỗi người một đường dẫn riêng — bấm để mở, hoặc sao chép để gửi đi.</p>
     </header>
@@ -322,15 +349,8 @@
   </section>
 </template>
 
-<script src="assets/delivery.js"></script>
-<script src="assets/app.js"></script>
-<script>
-(function(){const p=new URLSearchParams(location.search),at=p.get('at');if(at===null)return;
-const T=+at;let done=false;
-(function tick(){if(!done){const a=document.getAnimations().filter(x=>x.effect&&x.effect.target&&
- (x.effect.target.classList.contains('delivery__courier')||x.effect.target.classList.contains('env')));
- if(a.length){a.forEach(x=>{x.pause();x.currentTime=T;});done=true;}}
- requestAnimationFrame(tick);})();})();
-</script>
+<script src="assets/delivery.js?v=noel2"></script>
+<script src="assets/app.js?v=noel2"></script>
+<script src="assets/noel.js?v=noel2"></script>
 </body>
 </html>

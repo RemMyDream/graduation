@@ -21,6 +21,8 @@ function initDelivery(intro, updateEnvelope) {
   let sparkTimer;
   let landTimer;
   let scrollStart = 0;
+  // chu tung chang lay tu config.yaml (envelope.flying/dropped/landed/after)
+  const text = (k, d) => intro.dataset['say' + k] || d;
 
   // Doi chu o dau man hinh, co mo dan cho do giat.
   function say(text) {
@@ -78,9 +80,9 @@ function initDelivery(intro, updateEnvelope) {
     sky.hidden = true;
     if (scene) scene.hidden = true;
     hint.disabled = false;
-    control.textContent = 'Xem lại Kiki giao thư';
+    control.textContent = intro.dataset.sayreplay || 'Xem lại Kiki giao thư';
     control.hidden = motion.matches;
-    say('Có một bí mật nho nhỏ dành riêng cho bạn');
+    say(text('after', 'Có một bí mật nho nhỏ dành riêng cho bạn'));
     updateEnvelope();
     if (hadFocus && control.hidden) hint.focus({ preventScroll: true });
   }
@@ -93,7 +95,7 @@ function initDelivery(intro, updateEnvelope) {
     heading.hidden = false;
     control.hidden = false;
     control.textContent = 'Bỏ qua đoạn mở đầu';
-    title.textContent = 'Một tấm thiệp đang trên đường đến bạn…';
+    title.textContent = text('flying', 'Một tấm thiệp đang trên đường đến bạn…');
     intro.classList.add('is-delivering');
     hint.disabled = true;
     // Bound image loading too: a missing/slow asset must never hide the invitation.
@@ -111,8 +113,8 @@ function initDelivery(intro, updateEnvelope) {
       const centerY = target.top + target.height / 2 - area.top;
       // Ve nam trong cai cap cam cua Kiki: nho, va bi anh Kiki che bot phia tren.
       const pocket = Math.min(.19, 108 / target.width);
-      // kiki.png (da lat ngang): mieng cap o khoang 50% ngang - 84% doc, ve ho mot goc ra ngoai.
-      const BAG_X = .50, BAG_Y = .84;
+      // santa-sleigh.svg: tui qua sau lung ong o khoang 25% ngang - 40% doc, thiep nam trong tui.
+      const BAG_X = .25, BAG_Y = .40;
       const releaseX = centerX - width * BAG_X;
       const releaseY = Math.max(8, centerY - height * BAG_Y - 230);
       const startX = -width - 60;
@@ -182,10 +184,10 @@ function initDelivery(intro, updateEnvelope) {
         if (current !== generation) return;
         stopSparks();
         env.classList.add('is-landing');
-        say('Tấm vé đã đậu xuống trước mặt bạn');
+        say(text('landed', 'Tấm vé đã đậu xuống trước mặt bạn'));
       }, duration * LAND);
       setTimeout(() => {
-        if (current === generation) say('Kiki thả tấm vé xuống rồi!');
+        if (current === generation) say(text('dropped', 'Kiki thả tấm vé xuống rồi!'));
       }, duration * SLIP);
       animations = [flight, letter];
       await Promise.all(animations.map(animation => animation.finished));

@@ -161,7 +161,12 @@ function gcalLink(cfg) {
 function fillEnvelope(node, cfg, guestLine) {
   const env = cfg.envelope || {};
   if (env.enabled === false) { f(node, 'intro').remove(); return; }
-  f(node, 'intro').dataset.delivery = String(env.delivery !== false);
+  const intro = f(node, 'intro');
+  intro.dataset.delivery = String(env.delivery !== false);
+  // chu cua doan Kiki giao thu (delivery.js doc lai tu day)
+  ['flying', 'dropped', 'landed', 'after', 'replay'].forEach(k => { if (env[k]) intro.dataset['say' + k] = env[k]; });
+  if (env.eyebrow && f(node, 'delivery-eyebrow')) f(node, 'delivery-eyebrow').textContent = env.eyebrow;
+  if (env.stamp && f(node, 'env-stamp')) f(node, 'env-stamp').textContent = env.stamp;
 
   const initials = (env.seal || '').trim() ||
     (cfg.person.name || '').split(/\s+/).map(w => w[0] || '').join('').slice(-3).toUpperCase();
@@ -292,7 +297,7 @@ function fillSections(node, cfg) {
       f(node, 'parking').remove();
     }
   } else {
-    f(node, 'sec-map').remove();
+    f(node, 'sec-map')?.remove();   // ban Noel khong co muc chi duong
   }
 
   /* --- Chương trình buổi lễ --- */
@@ -340,7 +345,7 @@ function fillSections(node, cfg) {
 /* ---------- 7b. Lưu bút ---------- */
 /* Kho chứa là một Google Sheet, nối qua Apps Script Web App (xem apps-script/guestbook.gs).
    Chưa dán endpoint thì lưu tạm vào localStorage để còn xem thử ở localhost. */
-const GB_STORE = 'luubut.local';
+const GB_STORE = 'noel.dieuuoc.local';
 
 function gbLocal(list) {
   try {
@@ -366,6 +371,7 @@ function fillGuestbook(node, cfg) {
   const status = f(node, 'gb-status');
   const submit = f(node, 'gb-submit');
   nameBox.placeholder = gb.name_placeholder || '';
+  if (gb.name_default) nameBox.value = gb.name_default;
   msgBox.placeholder = gb.message_placeholder || '';
 
   const say = (text, kind) => {
@@ -398,6 +404,7 @@ function fillGuestbook(node, cfg) {
         const data = await r.json().catch(() => ({}));
         if (data.ok === false) throw new Error(data.error || 'fail');
         form.reset();
+        if (gb.name_default) nameBox.value = gb.name_default;
         say(gb.thanks || 'Cảm ơn bạn!', 'good');
       } else {
         gbLocal([entry, ...gbLocal()]);
@@ -451,7 +458,7 @@ function initMusic(scope, cfg) {
   box.hidden = false;
 
   // khach da tat thi lan sau vao van tat, khong tu bat lai
-  const KEY = 'invite-music';
+  const KEY = 'noel-music';
   const saved = () => { try { return localStorage.getItem(KEY); } catch (e) { return null; } };
   const remember = v => { try { localStorage.setItem(KEY, v); } catch (e) {} };
 
@@ -633,7 +640,8 @@ function renderInvite(cfg, guest) {
   f(node, 'd-venue').textContent = cfg.event.venue_full;
   f(node, 'd-address').textContent = cfg.event.address;
 
-  f(node, 'a-map').href = cfg.event.map_url || '#';
+  if (cfg.event.map_url) f(node, 'a-map').href = cfg.event.map_url;
+  else f(node, 'a-map').remove();
   f(node, 'a-cal').href = gcalLink(cfg);
 
   f(node, 'closing').textContent = cfg.invite.closing || '';
@@ -645,16 +653,26 @@ function renderInvite(cfg, guest) {
 
   if (cfg.sections && cfg.sections.countdown === false) f(node, 'countdown').remove();
   else startCountdown(node, cfg);
+  // ban Noel: tat duoc khung Thoi gian/Dia diem va nut Them vao lich
+  if (cfg.sections && cfg.sections.details === false) node.querySelector('.details').remove();
+  if (cfg.sections && cfg.sections.calendar === false) f(node, 'a-cal').remove();
+  const acts = node.querySelector('.actions');
+  if (acts && !acts.children.length) acts.remove();
 
-  document.title = `${cfg.event.title} · ${guestLine}`;
+  document.title = `${cfg.ticket.title || cfg.event.title} · ${guestLine}`;
   return node;
 }
 
 function startCountdown(scope, cfg) {
   const box = f(scope, 'countdown');
+  if (cfg.event.countdown_label && f(box, 'cd-label')) f(box, 'cd-label').textContent = cfg.event.countdown_label;
+  const done = f(box, 'cd-done');
   const out = { d: box.querySelector('[data-cd="d"]'), h: box.querySelector('[data-cd="h"]'), m: box.querySelector('[data-cd="m"]'), s: box.querySelector('[data-cd="s"]') };
-  const target = new Date(cfg.event.date).getTime();
+  const target = new Date(cfg.event.countdown_to || cfg.event.date).getTime();
   const tick = () => {
+    if (done && cfg.event.countdown_done && Date.now() >= target) {
+      done.textContent = cfg.event.countdown_done; done.hidden = false;
+    }
     let diff = Math.max(0, target - Date.now()) / 1000 | 0;
     const d = diff / 86400 | 0; diff %= 86400;
     const h = diff / 3600 | 0; diff %= 3600;
@@ -714,7 +732,12 @@ async function main() {
     const configResponse = await fetch('config.yaml?v=' + Date.now());
     if (!configResponse.ok) throw new Error('Không đọc được config.yaml.');
     cfg = parseYAML(await configResponse.text());
-    if (!cfg.people?.url) throw new Error('Thiếu people.url trong config.yaml.');
+    people = [];
+  } catch (err) {
+    return showError(app, err);
+  }
+  // Ban Noel: chi co mot nguoi nhan -> khong can Google Sheet
+  if (cfg.people?.url) try {
     const sheetUrl = new URL(cfg.people.url);
     sheetUrl.searchParams.set('v', Date.now());
     const sheetResponse = await fetch(sheetUrl, { credentials: 'omit', cache: 'no-store' });
@@ -726,12 +749,7 @@ async function main() {
     }
     people = parseCSV(csv).filter(person => person.name);
   } catch (err) {
-    app.innerHTML = '';
-    const error = document.createElement('p');
-    error.className = 'loading';
-    error.textContent = `Không tải được dữ liệu thiệp. ${err.message} Hãy kiểm tra kết nối mạng, quyền xem Google Sheet và mở trang qua web server.`;
-    app.appendChild(error);
-    return;
+    return showError(app, err);
   }
 
   const q = new URLSearchParams(location.search);
@@ -740,6 +758,7 @@ async function main() {
 
   if (q.get('name')) guest = { name: q.get('name'), role: q.get('role') || '' };
   else if (to) guest = people.find(p => slugify(p.name) === to) || null;
+  if (!guest && cfg.recipient && cfg.recipient.name) guest = { name: cfg.recipient.name, role: cfg.recipient.role || '' };
 
   app.innerHTML = '';
   app.appendChild(guest ? renderInvite(cfg, guest) : renderList(cfg, people));
@@ -747,5 +766,15 @@ async function main() {
   initEnvelope();
   initCatRail(app);
   initMusic(app, cfg);
+  // noel.js gan tro choi + tuyet roi sau khi thiep da render
+  document.dispatchEvent(new CustomEvent('invite:ready', { detail: { cfg, guest } }));
+}
+
+function showError(app, err) {
+  app.innerHTML = '';
+  const error = document.createElement('p');
+  error.className = 'loading';
+  error.textContent = `Không tải được dữ liệu thiệp. ${err.message} Hãy kiểm tra kết nối mạng và mở trang qua web server.`;
+  app.appendChild(error);
 }
 main();
