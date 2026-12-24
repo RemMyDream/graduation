@@ -653,6 +653,11 @@ function renderInvite(cfg, guest) {
 
   if (cfg.sections && cfg.sections.countdown === false) f(node, 'countdown').remove();
   else startCountdown(node, cfg);
+  // ban Noel: tat duoc khung Thoi gian/Dia diem va nut Them vao lich
+  if (cfg.sections && cfg.sections.details === false) node.querySelector('.details').remove();
+  if (cfg.sections && cfg.sections.calendar === false) f(node, 'a-cal').remove();
+  const acts = node.querySelector('.actions');
+  if (acts && !acts.children.length) acts.remove();
 
   document.title = `${cfg.ticket.title || cfg.event.title} · ${guestLine}`;
   return node;

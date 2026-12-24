@@ -132,11 +132,12 @@ music:
   start: 10
 
 sections:
-  countdown: true
-  calendar: true
+  countdown: false                  # đếm ngược tới Giáng Sinh
+  details: false                    # khung Thời gian / Địa điểm
+  calendar: false                   # nút Thêm vào lịch
   directions: false
-  schedule: true
+  schedule: false                   # lịch trình đêm Noel
   letter: true
-  games: true
+  games: false                      # cây thông, thẻ cào, câu hỏi cuối
   guestbook: true
   thanks: true
