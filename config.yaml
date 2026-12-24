@@ -129,7 +129,7 @@ music:
   file: audio/feliz-navidad.mp3    # đổi sang file nhạc Giáng Sinh nếu muốn, bỏ trống là tắt nhạc
   title: Feliz Navidad
   volume: 0.45
-  start: 10
+  start: 0                         # bỏ qua bao nhiêu giây đầu
 
 sections:
   countdown: false                  # đếm ngược tới Giáng Sinh
