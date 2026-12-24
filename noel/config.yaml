@@ -69,10 +69,9 @@ letter:
   label: Lá thư
   title: Gửi Hằng của anh
   paragraphs:
-    - Hằng ơi, Giáng Sinh năm nay anh không biết mua gì cho xứng, nên anh lấy luôn cái thiệp tốt nghiệp ra làm lại cho em một bản riêng.
-    - Cảm ơn em đã đi cùng anh suốt một năm nhiều thứ như vậy. Từ những hôm chạy deadline tới lúc cầm được tấm bằng, lúc nào quay lại cũng thấy em ở đó.
-    - Năm tới anh mong mình vẫn cùng nhau đi dạo phố đông người, uống cốc cacao nóng, rồi cãi nhau vài câu vu vơ cho vui. Mùa đông có em thì chẳng lạnh chút nào.
-    - Kéo xuống dưới đi, anh còn giấu mấy món quà nữa đó.
+    - Ngày Giáng Sinh năm nay của em có vẻ bị buồn bởi những lời mắng của ba má, hay sự vô duyên của đồng nghiệp công ty dám chê ngoại hình em. Nhưng hong sao cả.
+    - Em luôn là món quà đáng yêu nhất, tuyệt vời nhất mà ông già Noel tặng tui.
+    - Chúc em một mùa Noel thật ấm, thật nhiều tiếng cười, và mãi xinh đẹp theo cách của riêng em.
 
 # ---------- LỊCH TRÌNH ĐÊM NOEL (dùng lại khung "Chương trình") ----------
 schedule:
@@ -140,5 +139,5 @@ sections:
   schedule: false                   # lịch trình đêm Noel
   letter: true
   games: false                      # cây thông, thẻ cào, câu hỏi cuối
-  guestbook: true
+  guestbook: false                  # ô điều ước
   thanks: true
