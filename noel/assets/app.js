@@ -164,7 +164,7 @@ function fillEnvelope(node, cfg, guestLine) {
   const intro = f(node, 'intro');
   intro.dataset.delivery = String(env.delivery !== false);
   // chu cua doan Kiki giao thu (delivery.js doc lai tu day)
-  ['flying', 'dropped', 'landed', 'after'].forEach(k => { if (env[k]) intro.dataset['say' + k] = env[k]; });
+  ['flying', 'dropped', 'landed', 'after', 'replay'].forEach(k => { if (env[k]) intro.dataset['say' + k] = env[k]; });
   if (env.eyebrow && f(node, 'delivery-eyebrow')) f(node, 'delivery-eyebrow').textContent = env.eyebrow;
   if (env.stamp && f(node, 'env-stamp')) f(node, 'env-stamp').textContent = env.stamp;
 

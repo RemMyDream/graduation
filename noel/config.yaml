@@ -45,12 +45,13 @@ contact:
 
 envelope:
   enabled: true
-  delivery: true                    # Kiki bay qua trời tuyết để giao thiệp
+  delivery: true                    # ông già Noel cưỡi xe tuần lộc bay qua trời tuyết để giao thiệp
   eyebrow: CHIEN'S CHRISTMAS DELIVERY
   flying: Một tấm thiệp đang bay qua trời tuyết đến em…
-  dropped: Kiki thả thiệp xuống rồi!
+  dropped: Ông già Noel thả thiệp xuống rồi!
   landed: Thiệp đã đậu xuống trước mặt em
   after: Có một bí mật nho nhỏ dành riêng cho em
+  replay: Xem lại ông già Noel giao thư
   sleeve_note: Joyeux Noël, mon amour
   stamp: Joyeux Noël
   seal: H♥C

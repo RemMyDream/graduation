@@ -80,7 +80,7 @@ function initDelivery(intro, updateEnvelope) {
     sky.hidden = true;
     if (scene) scene.hidden = true;
     hint.disabled = false;
-    control.textContent = 'Xem lại Kiki giao thư';
+    control.textContent = intro.dataset.sayreplay || 'Xem lại Kiki giao thư';
     control.hidden = motion.matches;
     say(text('after', 'Có một bí mật nho nhỏ dành riêng cho bạn'));
     updateEnvelope();
@@ -113,8 +113,8 @@ function initDelivery(intro, updateEnvelope) {
       const centerY = target.top + target.height / 2 - area.top;
       // Ve nam trong cai cap cam cua Kiki: nho, va bi anh Kiki che bot phia tren.
       const pocket = Math.min(.19, 108 / target.width);
-      // kiki.png (da lat ngang): mieng cap o khoang 50% ngang - 84% doc, ve ho mot goc ra ngoai.
-      const BAG_X = .50, BAG_Y = .84;
+      // santa-sleigh.svg: tui qua sau lung ong o khoang 25% ngang - 40% doc, thiep nam trong tui.
+      const BAG_X = .25, BAG_Y = .40;
       const releaseX = centerX - width * BAG_X;
       const releaseY = Math.max(8, centerY - height * BAG_Y - 230);
       const startX = -width - 60;

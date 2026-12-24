@@ -74,6 +74,14 @@
 }
 .spark{background:radial-gradient(circle,#fff 0 26%,rgba(200,224,255,.85) 50%,rgba(200,224,255,0) 74%)}
 
+/* ---------- ong gia Noel thay cho Kiki ---------- */
+/* santa-sleigh.svg da ve huong bay sang phai -> khong lat nhu kiki.png */
+.courier__body img{transform:none}
+.delivery__courier{width:clamp(240px,38vw,440px)}
+.courier__dust{left:10%;top:70%}
+.deco--kiki{width:clamp(170px,26cqi,280px);margin-bottom:6px}
+.deco--kiki__wind{left:-8%;top:56%}
+
 /* ---------- logo + tem: nhanh tam gui thay cho chu HUST ---------- */
 .env__logo--holly{width:clamp(44px,13cqi,84px)}
 .env__stamp img{filter:none;opacity:.95;width:62%}
@@ -171,6 +179,7 @@
 .sched__cat{width:clamp(64px,10%,104px)}
 
 @media (max-width:640px){
+  .deco--kiki{width:clamp(150px,46cqi,200px)}
   .game,.game--scratch{grid-template-columns:1fr}
   .xtree{max-width:260px}
   .intro__stage::after{height:46px}

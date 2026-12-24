@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" width="600" height="300" stroke="#2b2723" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+  <!-- Ong gia Noel cuoi xe truot, tuan loc keo phia truoc, bay sang phai.
+       Tui qua o duoi xe (khoang 26% ngang, 40% doc) la cho tam thiep nam truoc khi roi. -->
+
+  <!-- day keo: xe -> tuan loc, va day cuong: tay ong -> co tuan loc -->
+  <path d="M330 196 Q385 178 430 160" fill="none" stroke="#8a5a36" stroke-width="3.5"/>
+  <path d="M304 124 Q420 104 527 134" fill="none" stroke="#8a5a36" stroke-width="3"/>
+
+  <!-- ===== TUAN LOC ===== -->
+  <g>
+    <!-- chan sau duoi ra sau, chan truoc vuon toi -->
+    <path d="M438 168 L404 190 L392 184" fill="none" stroke="#7a5030" stroke-width="10"/>
+    <path d="M450 172 L420 206" fill="none" stroke="#7a5030" stroke-width="10"/>
+    <path d="M500 166 L540 192 L556 188" fill="none" stroke="#7a5030" stroke-width="10"/>
+    <path d="M490 172 L516 206" fill="none" stroke="#7a5030" stroke-width="10"/>
+    <circle cx="390" cy="184" r="5" fill="#2b2723"/>
+    <circle cx="418" cy="208" r="5" fill="#2b2723"/>
+    <circle cx="558" cy="188" r="5" fill="#2b2723"/>
+    <circle cx="518" cy="208" r="5" fill="#2b2723"/>
+    <!-- duoi -->
+    <path d="M410 140 Q398 128 404 120 Q414 128 416 140 Z" fill="#fbf8f1"/>
+    <!-- than + co -->
+    <path d="M512 132 L540 92 L562 102 L532 152 Z" fill="#9a6a3f"/>
+    <ellipse cx="468" cy="152" rx="62" ry="30" fill="#9a6a3f"/>
+    <ellipse cx="470" cy="164" rx="42" ry="12" fill="#c8955f" stroke="none"/>
+    <!-- vong co + chuong vang -->
+    <path d="M516 124 Q528 140 540 132" fill="none" stroke="#a8232a" stroke-width="7"/>
+    <circle cx="530" cy="142" r="7" fill="#e8b866"/>
+    <!-- sung -->
+    <path d="M546 78 C540 56 526 50 514 40 M538 62 L524 62 M530 54 L522 44" fill="none" stroke="#6b4226" stroke-width="5"/>
+    <path d="M562 76 C568 54 580 46 594 36 M572 58 L588 60 M580 48 L590 42" fill="none" stroke="#6b4226" stroke-width="5"/>
+    <!-- dau -->
+    <path d="M550 82 L542 70 L558 76 Z" fill="#9a6a3f"/>
+    <ellipse cx="562" cy="92" rx="25" ry="16" transform="rotate(-12 562 92)" fill="#9a6a3f"/>
+    <circle cx="558" cy="86" r="3.2" fill="#2b2723" stroke="none"/>
+    <circle cx="559" cy="85" r="1" fill="#fff" stroke="none"/>
+    <circle cx="586" cy="94" r="7.5" fill="#d8323a"/>
+    <circle cx="584" cy="92" r="2" fill="#fff" stroke="none" opacity=".8"/>
+    <path d="M566 104 Q574 108 580 104" fill="none" stroke-width="2"/>
+  </g>
+
+  <!-- ===== TUI QUA (nam sau ong, trong xe) ===== -->
+  <path d="M112 152 Q100 104 130 82 Q150 70 172 82 Q200 104 192 152 Z" fill="#b78a54"/>
+  <path d="M128 92 Q150 100 174 92" fill="none" stroke-width="2.5"/>
+  <rect x="126" y="56" width="26" height="26" rx="2" fill="#3f7a57" transform="rotate(-10 139 69)"/>
+  <path d="M137 56 L141 82 M126 70 L152 66" stroke="#e8b866" stroke-width="4" transform="rotate(-10 139 69)"/>
+  <rect x="152" y="62" width="22" height="22" rx="2" fill="#e8b866" transform="rotate(12 163 73)"/>
+  <path d="M163 62 V84 M152 73 H174" stroke="#a8232a" stroke-width="4" transform="rotate(12 163 73)"/>
+
+  <!-- ===== ONG GIA NOEL ===== -->
+  <!-- than ao do -->
+  <path d="M186 154 Q188 98 236 94 Q280 98 284 154 Z" fill="#c4323a"/>
+  <path d="M234 98 L234 152" fill="none" stroke="#fbf8f1" stroke-width="8"/>
+  <!-- tay cam day cuong -->
+  <path d="M262 116 Q286 122 298 126" fill="none" stroke="#2b2723" stroke-width="20"/>
+  <path d="M262 116 Q286 122 298 126" fill="none" stroke="#c4323a" stroke-width="15"/>
+  <path d="M290 118 L292 134" fill="none" stroke="#fbf8f1" stroke-width="6"/>
+  <circle cx="304" cy="126" r="9" fill="#2f6646"/>
+  <!-- mat -->
+  <circle cx="240" cy="72" r="22" fill="#f3c9a8"/>
+  <!-- rau trang -->
+  <path d="M215 72 Q212 114 240 120 Q268 114 265 72 Q254 86 240 86 Q226 86 215 72 Z" fill="#fbf8f1"/>
+  <path d="M226 82 Q240 74 254 82 Q240 90 226 82 Z" fill="#fbf8f1"/>
+  <circle cx="249" cy="75" r="4.5" fill="#e88f86"/>
+  <path d="M243 64 Q247 61 251 64" fill="none" stroke-width="2.6"/>
+  <circle cx="256" cy="76" r="4" fill="#f2a09a" stroke="none" opacity=".7"/>
+  <!-- mu Noel, chop mu bay ve phia sau -->
+  <path d="M220 58 Q224 28 250 30 Q266 34 264 56 Z" fill="#c4323a"/>
+  <path d="M238 32 Q210 22 192 44 Q214 38 226 44 Z" fill="#c4323a"/>
+  <circle cx="190" cy="48" r="9" fill="#fbf8f1"/>
+  <path d="M212 58 Q240 48 268 54 L268 66 Q240 60 212 70 Z" fill="#fbf8f1"/>
+
+  <!-- ===== XE TRUOT ===== -->
+  <path d="M70 108 Q60 96 76 94 L108 94 L122 150 L300 150 Q342 150 346 186 Q350 228 300 234 L118 234 Q80 232 76 194 Z" fill="#b8262f"/>
+  <path d="M96 116 Q88 108 98 104" fill="none" stroke="#e8b866" stroke-width="4"/>
+  <path d="M108 200 L326 200" fill="none" stroke="#e8b866" stroke-width="6"/>
+  <circle cx="160" cy="180" r="6" fill="#e8b866"/>
+  <circle cx="220" cy="180" r="6" fill="#e8b866"/>
+  <circle cx="280" cy="180" r="6" fill="#e8b866"/>
+  <!-- chan truot -->
+  <path d="M132 234 L132 262 M282 234 L282 262" fill="none" stroke="#e8b866" stroke-width="5"/>
+  <path d="M84 262 L312 262 Q352 262 354 240 Q356 222 338 222" fill="none" stroke="#2b2723" stroke-width="10"/>
+  <path d="M84 262 L312 262 Q352 262 354 240 Q356 222 338 222" fill="none" stroke="#e8b866" stroke-width="5"/>
+</svg>
